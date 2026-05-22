@@ -63,19 +63,37 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .vwrap{position:relative;border-radius:var(--r);overflow:hidden;background:#111;margin-bottom:1rem}
 video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#111}
 canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
-.vov{position:absolute;bottom:0;left:0;right:0;padding:.75rem;display:flex;justify-content:center}
-.gpill{background:rgba(0,0,0,.72);color:#fff;padding:.55rem 1rem;border-radius:20px;font-size:1rem;font-weight:600;display:flex;align-items:center;gap:.5rem;opacity:0;transition:opacity .3s;max-width:92%}
+.vov{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:.75rem;pointer-events:none}
+.gpill{background:rgba(0,0,0,.78);color:#fff;padding:.6rem 1.1rem;border-radius:20px;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:.6rem;opacity:0;transition:opacity .25s;max-width:95%;margin-bottom:.25rem}
 .gpill.vis{opacity:1}
-.cbar{height:3px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:4px}
-.cfill{height:100%;background:#4caf50;border-radius:2px;transition:width .4s}
-.gcards{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.75rem}
-.gcard{padding:.75rem;background:var(--surface);border-radius:var(--r);text-align:center}
-.gcard span{font-size:1.8rem;display:block;margin-bottom:.3rem}
-.gcard p{font-size:.85rem;font-weight:500}
-.llog{display:flex;flex-direction:column;gap:.4rem;max-height:140px;overflow-y:auto}
-.lrow{display:flex;align-items:center;justify-content:space-between;padding:.5rem .75rem;background:var(--surface);border-radius:var(--r);font-size:.9rem}
-.lname{font-weight:500;display:flex;align-items:center;gap:.35rem}
+.gicon{font-size:1.6rem;line-height:1}
+.cbar{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:5px;min-width:80px}
+.cfill{height:100%;border-radius:2px;transition:width .35s}
+.cfill.palma{background:#4caf50}
+.cfill.puno{background:#ff9800}
+/* Barras de probabilidad en tiempo real */
+.prob-bars{display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem}
+.prob-row{display:flex;align-items:center;gap:.6rem}
+.prob-label{font-size:.88rem;font-weight:600;width:4.5rem;flex-shrink:0;color:var(--text)}
+.prob-track{flex:1;height:8px;background:var(--surface);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.prob-fill{height:100%;border-radius:4px;transition:width .3s}
+.prob-fill.palma{background:#4caf50}
+.prob-fill.puno{background:#ff9800}
+.prob-pct{font-size:.85rem;font-weight:700;width:2.8rem;text-align:right;color:var(--text)}
+/* Registro */
+.llog{display:flex;flex-direction:column;gap:.4rem;max-height:200px;overflow-y:auto}
+.lrow{display:flex;align-items:center;justify-content:space-between;padding:.55rem .75rem;background:var(--surface);border-radius:var(--r);font-size:.9rem}
+.lname{font-weight:600;display:flex;align-items:center;gap:.35rem}
+.lbadge{font-size:.75rem;padding:.1rem .4rem;border-radius:6px;font-weight:500}
+.lbadge.palma{background:var(--green-bg);color:var(--green-t)}
+.lbadge.puno{background:var(--amber-bg);color:var(--amber-t)}
 .ltime{color:var(--hint);font-size:.78rem}
+.lconf{font-size:.78rem;color:var(--muted);margin-top:1px}
+/* Pose no detectada */
+.no-pose{background:rgba(0,0,0,.6);color:rgba(255,255,255,.7);font-size:.82rem;padding:.3rem .7rem;border-radius:10px;margin-bottom:.4rem;opacity:0;transition:opacity .25s}
+.no-pose.vis{opacity:1}
+/* estado camara activa */
+.cam-active-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .65rem;border-radius:10px;background:var(--green-bg);color:var(--green-t);border:1px solid var(--green-b);font-size:.8rem;font-weight:600;margin-bottom:.6rem}
 .spin{animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sring{width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid var(--border);border-top-color:var(--text);margin:0 auto .5rem}
@@ -117,7 +135,7 @@ canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none
   <div id="section-bt" class="section active">
     <div id="ioswarn" class="note namb" style="margin-bottom:1rem">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      <p><strong>iPhone/iOS:</strong> Apple bloquea Web Bluetooth en todos los navegadores iOS. La c&aacute;mara s&iacute; funciona.</p>
+      <p><strong>iPhone/iOS:</strong> Apple bloquea Web Bluetooth en iOS. La c&aacute;mara s&iacute; funciona.</p>
     </div>
     <div class="card">
       <div class="ctitle">Estado de conexi&oacute;n</div>
@@ -147,8 +165,8 @@ canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none
     <div class="card">
       <div class="ctitle">Compatibilidad</div>
       <p style="font-size:.88rem;color:var(--muted);line-height:1.7">
-        <strong style="color:var(--text)">Android Chrome</strong> &#x2713; funciona<br>
-        <strong style="color:var(--text)">Windows/Mac Chrome</strong> &#x2713; funciona<br>
+        <strong style="color:var(--text)">Android Chrome</strong> &#x2713;<br>
+        <strong style="color:var(--text)">Windows/Mac Chrome</strong> &#x2713;<br>
         <strong style="color:var(--text)">iPhone/iOS</strong> &#x2717; no soportado por Apple<br>
         <strong style="color:var(--text)">Firefox / Safari</strong> &#x2717;
       </p>
@@ -178,10 +196,11 @@ canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none
         <video id="vfeed" autoplay playsinline muted webkit-playsinline></video>
         <canvas id="pcanvas"></canvas>
         <div class="vov">
+          <div class="no-pose" id="no-pose">Coloca tu cuerpo frente a la c&aacute;mara</div>
           <div class="gpill" id="gpill">
-            <span id="gicon">&#x270A;</span>
+            <span class="gicon" id="gicon">&#x270A;</span>
             <div>
-              <div id="gname" style="font-size:.95rem">Cargando...</div>
+              <div id="gname" style="font-size:1rem;font-weight:700">Esperando...</div>
               <div class="cbar"><div class="cfill" id="cfill" style="width:0%"></div></div>
             </div>
           </div>
@@ -192,22 +211,36 @@ canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none
       </button>
     </div>
 
-    <div class="card" id="card-model">
-      <div class="ctitle">Modelo &mdash; Teachable Machine Pose</div>
+    <!-- Probabilidades en tiempo real -->
+    <div class="card" id="card-probs" style="display:none">
+      <div class="ctitle">Probabilidades en tiempo real</div>
       <span class="badge boff" id="mstatus" style="margin-bottom:.75rem"><span class="bdot"></span>No cargado</span>
       <div id="mloading"><div class="sring spin"></div>Cargando modelo...</div>
-      <div id="merror" style="display:none" class="note nred" style="margin-top:.5rem">
+      <div id="merror" style="display:none" class="note nred">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         <p id="merror-text"></p>
       </div>
-      <div class="gcards">
-        <div class="gcard"><span>&#x270A;</span><p>Pu&ntilde;o</p></div>
-        <div class="gcard"><span>&#x1F590;</span><p>Palma</p></div>
+      <div class="prob-bars" id="prob-bars" style="display:none">
+        <div class="prob-row">
+          <span class="prob-label">&#x1F590; Palma</span>
+          <div class="prob-track"><div class="prob-fill palma" id="prob-palma" style="width:0%"></div></div>
+          <span class="prob-pct" id="pct-palma">0%</span>
+        </div>
+        <div class="prob-row">
+          <span class="prob-label">&#x270A; Pu&ntilde;o</span>
+          <div class="prob-track"><div class="prob-fill puno" id="prob-puno" style="width:0%"></div></div>
+          <span class="prob-pct" id="pct-puno">0%</span>
+        </div>
       </div>
     </div>
 
+    <!-- Registro de gestos -->
     <div class="card" id="card-log" style="display:none">
-      <div class="ctitle">Registro de gestos</div>
+      <div class="ctitle" style="display:flex;align-items:center;justify-content:space-between">
+        <span>Registro de gestos</span>
+        <button onclick="clearLog()" style="font-size:.75rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer">Limpiar</button>
+      </div>
+      <div id="log-empty" style="font-size:.88rem;color:var(--hint);text-align:center;padding:.75rem 0">Apunta la c&aacute;mara a tu mano para detectar gestos</div>
       <div class="llog" id="loglist"></div>
     </div>
   </div>
@@ -229,39 +262,41 @@ canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8.6/dist/teachablemachine-pose.min.js"></script>
 <script>
-// ── URL base del modelo: misma carpeta que este HTML ──────────────────────────
-// Calcula la URL base automaticamente segun donde este alojado el HTML
-const BASE_URL = (function() {
-  const href = window.location.href;
-  return href.substring(0, href.lastIndexOf('/') + 1);
-})();
-const MODEL_URL   = BASE_URL + 'model.json';
-const META_URL    = BASE_URL + 'metadata.json';
+const BASE_URL  = location.href.substring(0, location.href.lastIndexOf('/') + 1);
+const MODEL_URL = BASE_URL + 'model.json';
+const META_URL  = BASE_URL + 'metadata.json';
+
+const LABELS = ['Palma', 'Pu\u00f1o'];
+const ICONS  = {'Palma':'&#x1F590;', 'Pu\u00f1o':'&#x270A;'};
+const COLORS = {'Palma':'palma', 'Pu\u00f1o':'puno'};
+const MIN_CONF = 0.70;   // umbral para registrar un gesto
+const MIN_POSE = 0.15;   // score minimo para considerar pose valida
 
 let camStream=null, camFacing='user';
 let btDevice=null, btServer=null;
 let tmModel=null, inferLoop=null;
-let gLog=[];
-const ICONS={'Palma':'&#x1F590;','Pu\u00f1o':'&#x270A;'};
-const MIN_CONF=0.75;
+let gLog=[], lastLabel=null, lastLogTime=0;
+const LOG_COOLDOWN = 1200; // ms minimos entre entradas de log
 
-window.addEventListener('DOMContentLoaded',function(){
-  if(/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream)
+// ── INIT ─────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', function(){
+  if(/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream)
     document.getElementById('ioswarn').style.display='flex';
   if(!navigator.bluetooth)
     document.getElementById('bt-nosupport').style.display='block';
 });
 
+// ── TABS ─────────────────────────────────────────────────────────────────────
 function switchTab(t){
-  ['bt','cam'].forEach(function(x){
+  ['bt','cam'].forEach(x=>{
     document.getElementById('tab-'+x).classList.toggle('active',x===t);
     document.getElementById('section-'+x).classList.toggle('active',x===t);
   });
 }
-
 function showModal(){document.getElementById('modal').classList.add('open');}
 function hideModal(e){if(!e||e.target===document.getElementById('modal'))document.getElementById('modal').classList.remove('open');}
 
+// ── CAMARA ────────────────────────────────────────────────────────────────────
 function selectCam(f){
   camFacing=f;
   document.getElementById('btn-front').classList.toggle('sel',f==='user');
@@ -276,22 +311,29 @@ async function startCamera(){
     {video:{facingMode:camFacing},audio:false},
     {video:true,audio:false}
   ];
-  let stream=null,lastErr=null;
+  let stream=null, lastErr=null;
   for(const c of tries){
     try{stream=await navigator.mediaDevices.getUserMedia(c);break;}
     catch(e){lastErr=e;if(e.name==='NotAllowedError'||e.name==='PermissionDeniedError')break;}
   }
-  if(!stream){showCamError(lastErr);return;}
+  if(!stream){
+    if(lastErr&&(lastErr.name==='NotAllowedError'||lastErr.name==='PermissionDeniedError'))showModal();
+    else alert('Error c\u00e1mara: '+(lastErr?lastErr.message:'desconocido'));
+    return;
+  }
   camStream=stream;
   const v=document.getElementById('vfeed');
   v.srcObject=stream;
-  v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
   await v.play().catch(()=>{});
   document.getElementById('card-video').style.display='block';
+  document.getElementById('card-probs').style.display='block';
   document.getElementById('card-log').style.display='block';
   document.getElementById('btn-cam').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.1rem;height:1.1rem"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> C\u00e1mara activa';
   await loadModel();
-  if(tmModel)startInference();
+  if(tmModel){
+    document.getElementById('prob-bars').style.display='flex';
+    startInference();
+  }
 }
 
 function stopCamera(){
@@ -299,96 +341,189 @@ function stopCamera(){
   if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
   document.getElementById('vfeed').srcObject=null;
   document.getElementById('card-video').style.display='none';
-  document.getElementById('card-log').style.display='none';
+  document.getElementById('card-probs').style.display='none';
   document.getElementById('btn-cam').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.1rem;height:1.1rem"><polygon points="5 3 19 12 5 21 5 3"/></svg> Activar c\u00e1mara';
   document.getElementById('gpill').classList.remove('vis');
+  document.getElementById('no-pose').classList.remove('vis');
+  lastLabel=null;
 }
 
-function showCamError(e){
-  const n=e?e.name:'';
-  if(n==='NotAllowedError'||n==='PermissionDeniedError'){showModal();return;}
-  alert('Error de c\u00e1mara: '+(e?e.name+' - '+e.message:'desconocido'));
-}
-
+// ── MODELO ────────────────────────────────────────────────────────────────────
 async function loadModel(){
   if(tmModel)return;
   setMS('conn','Cargando modelo...');
   document.getElementById('mloading').style.display='block';
   document.getElementById('merror').style.display='none';
   try{
-    console.log('Cargando desde:', MODEL_URL, META_URL);
     tmModel = await tmPose.load(MODEL_URL, META_URL);
     document.getElementById('mloading').style.display='none';
     setMS('on','Modelo listo \u2713');
-    console.log('Modelo cargado OK, clases:', tmModel.getClassLabels ? tmModel.getClassLabels() : 'N/A');
   }catch(err){
     document.getElementById('mloading').style.display='none';
-    setMS('err','Error al cargar modelo');
-    document.getElementById('merror-text').textContent='Error: '+err.message+'. Aseg\u00farate de que model.json, metadata.json y weights.bin est\u00e9n en la misma carpeta que este HTML en GitHub Pages.';
+    setMS('err','Error al cargar');
+    document.getElementById('merror-text').textContent='No se pudo cargar: '+err.message+'. Verifica que model.json, metadata.json y weights.bin est\u00e9n en el mismo repositorio.';
     document.getElementById('merror').style.display='flex';
-    console.error('Model error:', err);
+    console.error(err);
   }
 }
 
 function setMS(s,l){
   const el=document.getElementById('mstatus');
-  const cls={on:'bon',conn:'bconn',err:'berr',off:'boff'};
-  el.className='badge '+(cls[s]||'boff');
+  el.className='badge '+({on:'bon',conn:'bconn',err:'berr',off:'boff'}[s]||'boff');
   el.innerHTML='<span class="bdot"></span>'+l;
 }
 
+// ── INFERENCIA ────────────────────────────────────────────────────────────────
 function startInference(){
-  const v=document.getElementById('vfeed');
-  const c=document.getElementById('pcanvas');
-  const ctx=c.getContext('2d');
-  let last=null;
+  const v   = document.getElementById('vfeed');
+  const c   = document.getElementById('pcanvas');
+  const ctx = c.getContext('2d');
+
   async function loop(){
     if(!camStream||!tmModel){inferLoop=null;return;}
     try{
-      const{pose,posenetOutput}=await tmModel.estimatePose(v);
-      const preds=await tmModel.predict(posenetOutput);
-      c.width=v.videoWidth||v.offsetWidth;
-      c.height=v.videoHeight||v.offsetHeight;
+      // 1. Estimar pose con PoseNet
+      const { pose, posenetOutput } = await tmModel.estimatePose(v);
+
+      // 2. Verificar si se detectó una persona (al menos algunos keypoints con buen score)
+      const poseDetected = pose && pose.keypoints &&
+        pose.keypoints.filter(kp=>kp.score>MIN_POSE).length >= 5;
+
+      // 3. Dibujar keypoints en el canvas
+      c.width  = v.videoWidth  || v.offsetWidth;
+      c.height = v.videoHeight || v.offsetHeight;
       ctx.clearRect(0,0,c.width,c.height);
-      if(pose&&pose.keypoints){
-        const sx=c.width/(v.videoWidth||c.width);
-        const sy=c.height/(v.videoHeight||c.height);
-        pose.keypoints.forEach(kp=>{
-          if(kp.score>0.3){
+
+      if(pose && pose.keypoints){
+        const scaleX = c.width  / (v.videoWidth  || c.width);
+        const scaleY = c.height / (v.videoHeight || c.height);
+
+        // Dibujar lineas del esqueleto
+        const connections = [
+          [5,6],[5,7],[7,9],[6,8],[8,10],       // brazos
+          [5,11],[6,12],[11,12],                  // torso
+          [11,13],[13,15],[12,14],[14,16]          // piernas
+        ];
+        ctx.strokeStyle='rgba(255,255,255,0.35)';
+        ctx.lineWidth=2;
+        connections.forEach(([a,b])=>{
+          const ka=pose.keypoints[a], kb=pose.keypoints[b];
+          if(ka.score>MIN_POSE && kb.score>MIN_POSE){
             ctx.beginPath();
-            ctx.arc(kp.position.x*sx,kp.position.y*sy,5,0,2*Math.PI);
-            ctx.fillStyle='rgba(76,175,80,.85)';ctx.fill();
+            ctx.moveTo(ka.position.x*scaleX, ka.position.y*scaleY);
+            ctx.lineTo(kb.position.x*scaleX, kb.position.y*scaleY);
+            ctx.stroke();
+          }
+        });
+
+        // Dibujar puntos
+        pose.keypoints.forEach((kp,i)=>{
+          if(kp.score>MIN_POSE){
+            // Color diferente para manos (indices 9 y 10)
+            ctx.fillStyle = (i===9||i===10) ? 'rgba(255,193,7,0.95)' : 'rgba(76,175,80,0.9)';
+            ctx.beginPath();
+            ctx.arc(kp.position.x*scaleX, kp.position.y*scaleY, i===9||i===10?7:5, 0, 2*Math.PI);
+            ctx.fill();
           }
         });
       }
-      const best=preds.reduce((a,b)=>b.probability>a.probability?b:a);
-      if(best.probability>=MIN_CONF){
-        const ico=ICONS[best.className]||'&#x2753;';
-        const pct=Math.round(best.probability*100);
-        document.getElementById('gicon').innerHTML=ico;
-        document.getElementById('gname').textContent=best.className;
-        document.getElementById('cfill').style.width=pct+'%';
-        document.getElementById('gpill').classList.add('vis');
-        if(best.className!==last){addLog(ico,best.className,pct);last=best.className;}
-      }else{
-        document.getElementById('gpill').classList.remove('vis');last=null;
+
+      // 4. Actualizar indicador de pose
+      document.getElementById('no-pose').classList.toggle('vis', !poseDetected);
+
+      if(!poseDetected){
+        document.getElementById('gpill').classList.remove('vis');
+        updateProbBars(0,0);
+        lastLabel=null;
+        inferLoop=requestAnimationFrame(loop);
+        return;
       }
-    }catch(e){console.warn('infer:',e);}
-    inferLoop=requestAnimationFrame(loop);
+
+      // 5. Clasificar con el modelo entrenado
+      const predictions = await tmModel.predict(posenetOutput);
+
+      // predictions = [{className, probability}, ...]
+      // Encontrar Palma y Puño explicitamente
+      let pPalma=0, pPuno=0;
+      predictions.forEach(p=>{
+        if(p.className==='Palma') pPalma=p.probability;
+        if(p.className==='Pu\u00f1o') pPuno=p.probability;
+      });
+
+      // 6. Actualizar barras de probabilidad
+      updateProbBars(pPalma, pPuno);
+
+      // 7. Determinar gesto ganador
+      const best = predictions.reduce((a,b)=>b.probability>a.probability?b:a);
+
+      if(best.probability >= MIN_CONF){
+        const pct  = Math.round(best.probability*100);
+        const ico  = ICONS[best.className] || '?';
+        const cls  = COLORS[best.className] || '';
+
+        document.getElementById('gicon').innerHTML = ico;
+        document.getElementById('gname').textContent = best.className;
+        const fill = document.getElementById('cfill');
+        fill.style.width = pct+'%';
+        fill.className = 'cfill '+cls;
+        document.getElementById('gpill').classList.add('vis');
+
+        // Registrar en log si cambio de gesto O paso suficiente tiempo
+        const now = Date.now();
+        if(best.className !== lastLabel || (now - lastLogTime) > LOG_COOLDOWN*5){
+          addLog(ico, best.className, pct, cls);
+          lastLabel = best.className;
+          lastLogTime = now;
+        }
+      } else {
+        document.getElementById('gpill').classList.remove('vis');
+        lastLabel = null;
+      }
+
+    }catch(e){console.warn('infer err:',e);}
+    inferLoop = requestAnimationFrame(loop);
   }
   loop();
 }
 
-function addLog(ico,name,pct){
-  const n=new Date();
-  const t=[n.getHours(),n.getMinutes(),n.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');
-  gLog.unshift({ico,name,pct,t});if(gLog.length>15)gLog.pop();
-  document.getElementById('loglist').innerHTML=gLog.slice(0,8)
-    .map(x=>`<div class="lrow"><span class="lname">${x.ico} ${x.name} <span style="font-size:.75rem;color:var(--hint)">${x.pct}%</span></span><span class="ltime">${x.t}</span></div>`)
-    .join('');
-  document.getElementById('card-log').style.display='block';
+function updateProbBars(palma, puno){
+  const pp = Math.round(palma*100);
+  const pu = Math.round(puno*100);
+  document.getElementById('prob-palma').style.width = pp+'%';
+  document.getElementById('pct-palma').textContent  = pp+'%';
+  document.getElementById('prob-puno').style.width  = pu+'%';
+  document.getElementById('pct-puno').textContent   = pu+'%';
 }
 
+function addLog(ico, name, pct, cls){
+  const n = new Date();
+  const t = [n.getHours(),n.getMinutes(),n.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');
+  gLog.unshift({ico,name,pct,cls,t});
+  if(gLog.length>50) gLog.pop();
+  renderLog();
+}
+
+function renderLog(){
+  const empty = document.getElementById('log-empty');
+  const list  = document.getElementById('loglist');
+  if(gLog.length===0){empty.style.display='block';list.innerHTML='';return;}
+  empty.style.display='none';
+  list.innerHTML = gLog.slice(0,20).map(x=>
+    `<div class="lrow">
+      <div>
+        <div class="lname">${x.ico} ${x.name} <span class="lbadge ${x.cls}">${x.pct}%</span></div>
+      </div>
+      <span class="ltime">${x.t}</span>
+    </div>`
+  ).join('');
+}
+
+function clearLog(){
+  gLog=[];lastLabel=null;
+  renderLog();
+}
+
+// ── BLUETOOTH ─────────────────────────────────────────────────────────────────
 function setBTS(s){
   const m={off:['boff','Desconectado'],on:['bon','Conectado'],conn:['bconn','Conectando...'],err:['berr','Error']};
   const el=document.getElementById('bt-status');
@@ -398,29 +533,40 @@ function setBTS(s){
 function startScan(){
   if(!navigator.bluetooth){document.getElementById('bt-nosupport').style.display='block';return;}
   setBTS('conn');document.getElementById('btscanning').style.display='block';document.getElementById('btn-scan').disabled=true;
-  navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['generic_access','generic_attribute','battery_service','0000ffe0-0000-1000-8000-00805f9b34fb']})
-  .then(function(d){
-    btDevice=d;document.getElementById('btscanning').style.display='none';document.getElementById('btn-scan').disabled=false;
+  navigator.bluetooth.requestDevice({
+    acceptAllDevices:true,
+    optionalServices:['generic_access','generic_attribute','battery_service','0000ffe0-0000-1000-8000-00805f9b34fb']
+  }).then(d=>{
+    btDevice=d;
+    document.getElementById('btscanning').style.display='none';
+    document.getElementById('btn-scan').disabled=false;
     d.addEventListener('gattserverdisconnected',onBTDis);
-    document.getElementById('devlist').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;padding:.75rem .9rem;border:1px solid var(--border);border-radius:var(--r);cursor:pointer" onclick="connectDev()">
-      <div><div style="font-size:1rem;font-weight:500">${d.name||'Sin nombre'}</div><div style="font-size:.8rem;color:var(--muted)">Toca para conectar</div></div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.1rem;height:1.1rem;color:var(--muted)"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg></div>`;
+    document.getElementById('devlist').innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:.75rem .9rem;border:1px solid var(--border);border-radius:var(--r);cursor:pointer" onclick="connectDev()">
+        <div><div style="font-size:1rem;font-weight:500">${d.name||'Sin nombre'}</div>
+        <div style="font-size:.8rem;color:var(--muted)">Toca para conectar</div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.1rem;height:1.1rem;color:var(--muted)"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
+      </div>`;
     document.getElementById('card-devs').style.display='block';
-  }).catch(function(e){
-    document.getElementById('btscanning').style.display='none';document.getElementById('btn-scan').disabled=false;
+  }).catch(e=>{
+    document.getElementById('btscanning').style.display='none';
+    document.getElementById('btn-scan').disabled=false;
     setBTS((e.message&&(e.message.includes('cancel')||e.message.includes('Cancel')))?'off':'err');
   });
 }
 function connectDev(){
-  if(!btDevice)return;setBTS('conn');
-  btDevice.gatt.connect().then(function(s){
-    btServer=s;setBTS('on');document.getElementById('card-devs').style.display='none';
-    document.getElementById('conninfo').innerHTML=`<div style="display:flex;align-items:center;gap:.75rem">
-      <div style="width:2.5rem;height:2.5rem;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:1.2rem">&#x1F4F6;</div>
-      <div><div style="font-size:1rem;font-weight:600">${btDevice.name||'Dispositivo BT'}</div>
-      <div style="font-size:.85rem;color:var(--muted)">Conectado &middot; GATT</div></div></div>`;
+  if(!btDevice)return; setBTS('conn');
+  btDevice.gatt.connect().then(s=>{
+    btServer=s; setBTS('on');
+    document.getElementById('card-devs').style.display='none';
+    document.getElementById('conninfo').innerHTML=`
+      <div style="display:flex;align-items:center;gap:.75rem">
+        <div style="width:2.5rem;height:2.5rem;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:1.2rem">&#x1F4F6;</div>
+        <div><div style="font-size:1rem;font-weight:600">${btDevice.name||'Dispositivo BT'}</div>
+        <div style="font-size:.85rem;color:var(--muted)">Conectado &middot; GATT</div></div>
+      </div>`;
     document.getElementById('card-conn').style.display='block';
-  }).catch(function(e){setBTS('err');alert('No se pudo conectar: '+e.message);});
+  }).catch(e=>{setBTS('err');alert('No se pudo conectar: '+e.message);});
 }
 function disconnectBT(){if(btDevice&&btDevice.gatt.connected)btDevice.gatt.disconnect();onBTDis();}
 function onBTDis(){btServer=null;setBTS('off');document.getElementById('card-conn').style.display='none';}
